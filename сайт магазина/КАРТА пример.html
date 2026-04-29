@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AutoPart Shop — Black Edition</title>
+    <style>
+        /* ОСНОВНЫЕ СТИЛИ */
+        body { 
+            font-family: 'Segoe UI', Roboto, sans-serif; 
+            margin: 0; background: #000000; color: #ffffff; 
+            padding-top: 70px; scroll-behavior: smooth; 
+        }
+
+        /* НАВИГАЦИЯ */
+        nav {
+            background: rgba(15, 15, 15, 0.98);
+            height: 70px; width: 100%; position: fixed; top: 0; left: 0;
+            display: flex; justify-content: center; align-items: center;
+            z-index: 1000; border-bottom: 1px solid #222; backdrop-filter: blur(10px);
+        }
+        nav a { color: #ffffff; text-decoration: none; margin: 0 20px; font-weight: 600; text-transform: uppercase; font-size: 13px; transition: 0.3s; }
+        nav a:hover { color: #f39c12; }
+
+        /* ШАПКА */
+        header { padding: 80px 20px; text-align: center; border-bottom: 1px solid #111; }
+        header h1 { color: #f39c12; margin: 0; font-size: 3.5rem; letter-spacing: 2px; display: flex; align-items: center; justify-content: center; gap: 15px; }
+        header h1 img { height: 60px; width: auto; }
+        header p { color: #666; text-transform: uppercase; letter-spacing: 4px; margin-top: 10px; }
+
+        /* СОЦИАЛЬНЫЕ СЕТИ */
+        .social-top-panel { background: #050505; padding: 30px 0; border-bottom: 1px solid #1a1a1a; }
+        .social-wrapper { display: flex; justify-content: center; gap: 30px; flex-wrap: wrap; }
+        .social-item {
+            text-decoration: none; display: flex; align-items: center; gap: 15px; padding: 12px 25px;
+            background: #000; border: 1px solid #222; border-radius: 50px; transition: 0.4s;
+        }
+        .social-icon { color: #f39c12; font-weight: 900; font-size: 1.1rem; }
+        .social-text { color: #fff; text-transform: uppercase; font-size: 12px; letter-spacing: 1px; }
+        .social-item:hover { border-color: #f39c12; transform: translateY(-3px); box-shadow: 0 5px 15px rgba(243, 156, 18, 0.2); }
+
+        /* БЛОК С КАРТОЙ И КОНТАКТАМИ */
+        .address-section { max-width: 1200px; margin: 60px auto; padding: 0 20px; }
+        .map-container { 
+            width: 100%; border-radius: 15px; overflow: hidden; 
+            border: 1px solid #222; line-height: 0;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+        /* Фильтр для темной карты */
+        .map-container iframe { width: 100%; height: 450px; border: none; filter: invert(90%) hue-rotate(180deg) brightness(0.8); }
+
+        .contacts-grid { display: flex; justify-content: space-around; padding: 40px 0; gap: 30px; flex-wrap: wrap; }
+        .info-item { display: flex; align-items: center; gap: 20px; min-width: 280px; }
+        .info-item .icon { font-size: 2.5rem; color: #f39c12; }
+        .info-item strong { display: block; color: #f39c12; text-transform: uppercase; font-size: 13px; letter-spacing: 1px; margin-bottom: 5px; }
+        .info-item p { margin: 0; color: #eee; font-size: 16px; line-height: 1.4; }
+
+        /* ФУТЕР */
+        footer { padding: 60px 20px; background: #000; text-align: center; border-top: 1px solid #111; }
+        .footer-line { width: 50px; height: 2px; background: #f39c12; margin: 0 auto 25px; }
+        footer h3 { color: #f39c12; font-size: 1.1rem; text-transform: uppercase; margin-bottom: 10px; }
+        .copyright { color: #444; font-size: 0.75rem; margin-top: 20px; text-transform: uppercase; letter-spacing: 1px; }
+
+        /* АДАПТИВНОСТЬ */
+        @media (max-width: 768px) {
+            header h1 { font-size: 2.2rem; }
+            .contacts-grid { justify-content: center; text-align: center; }
+            .info-item { flex-direction: column; }
+            .map-container iframe { height: 350px; }
+        }
+    </style>
+</head>
+<body>
+
+<nav>
+    <a href="index.html">Главная</a>
+    <a href="catalog.html">Каталог</a>
+    <a href="reviews.html">Отзывы</a>
+    <a href="#contact">Адрес</a>
+</nav>
+
+<header>
+    <h1><img src="1-Photoroom.png" alt="Logo">AUTOPART <span style="color: #fff;">PRO</span></h1>
+    <p>Магазин запчастей премиум-класса</p>
+</header>
+
+<section class="social-top-panel">
+    <div class="social-wrapper">
+        <a href="#" class="social-item">
+            <span class="social-icon">VK</span>
+            <span class="social-text">Вконтакте</span>
+        </a>
+        <a href="#" class="social-item">
+            <span class="social-icon">TG</span>
+            <span class="social-text">Telegram</span>
+        </a>
+        <a href="#" class="social-item">
+            <span class="social-icon">WA</span>
+            <span class="social-text">WhatsApp</span>
+        </a>
+    </div>
+</section>
+
+<section class="address-section" id="contact">
+    <div class="map-container">
+        <iframe allowfullscreen="true"><a href="https://yandex.ru/maps/63/irkutsk/?utm_medium=mapframe&utm_source=maps">Иркутск</a>a href="https://yandex.ru/maps/63/irkutsk/?ll=104.319900%2C52.285758&mode=whatshere&utm_medium=mapframe&utm_source=maps&whatshere%5Bpoint%5D=104.281646%2C52.289446&whatshere%5Bzoom%5D=12.8&z=12.8" style="color:#eee;font-size:12px;position:absolute;top:14px;">Яндекс Карты</a><iframe src="https://yandex.ru/map-widget/v1/?ll=104.319900%2C52.285758&mode=whatshere&whatshere%5Bpoint%5D=104.281646%2C52.289446&whatshere%5Bzoom%5D=12.8&z=12.8" width="1200 " height="700" frameborder="1" allowfullscreen="true" style="position:relative;">
+            
+        </iframe>
+    </div>
+
+    <div class="contacts-grid">
+        <div class="info-item">
+            <span class="icon">📍</span>
+            <div class="text">
+                <strong>Местоположение</strong>
+                <p>Россия, г. Черемхово,<br>ул. Автомобильная, д. 45</p>
+            </div>
+        </div>
+
+        <div class="info-item">
+            <span class="icon">📞</span>
+            <div class="text">
+                <strong>Контакты</strong>
+                <p>8 (800) 555-35-35<br>Ежедневно: 09:00 — 21:00</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <div class="footer-line"></div>
+    <h3>Разработано: Махмадджонов Фаридун</h3>
+    <p style="color: #444;">2026 | СЕРВИС ПРЕМИАЛЬНЫХ АВТОЗАПЧАСТЕЙ</p>
+    <div class="copyright">Все права защищены © AUTOPART PRO</div>
+</footer>
+
+</body>
+</html>

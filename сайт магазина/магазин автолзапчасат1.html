@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AutoPart PRO — Скрытый фильтр</title>
+    <style>
+        :root {
+            --accent: #f39c12;
+            --card-bg: #0a0a0a;
+        }
+        body { 
+            font-family: 'Segoe UI', sans-serif; 
+            margin: 0; background: #000; color: #fff; 
+            scroll-behavior: smooth; padding-top: 70px;
+        }
+        nav {
+            background: rgba(10, 10, 10, 0.95);
+            height: 70px; width: 100%; position: fixed; top: 0; z-index: 1000;
+            display: flex; justify-content: center; align-items: center;
+            border-bottom: 1px solid #222; backdrop-filter: blur(10px);
+        }
+        nav  { color: #fff; text-decoration: none; margin: 0 20px; font-weight: 600; text-transform: uppercase; font-size: 12px; transition: 0.3s; }
+        nav :hover { color: var(--accent); }
+
+        header { padding: 40px 20px; text-align: center; }
+        header h1 { color: var(--accent); font-size: 2.5rem; margin: 0; text-transform: uppercase; letter-spacing: 2px; }
+        .filter-wrapper {
+            max-width: 1200px; margin: 0 auto 20px; text-align: center;
+        }
+        .filter-toggle-btn {
+            background: #111; border: 1px solid var(--accent); color: var(--accent);
+            padding: 12px 25px; border-radius: 8px; cursor: pointer;
+            font-weight: 800; text-transform: uppercase; font-size: 14px;
+            display: inline-flex; align-items: center; gap: 10px;
+            transition: 0.3s;
+        }
+        .filter-toggle-btn:hover { background: var(--accent); color: #000; }
+        .icon-filter {
+            width: 18px; height: 14px; display: flex; flex-direction: column; justify-content: space-between;
+        }
+        .icon-filter span { height: 2px; width: 100%; background: currentColor; border-radius: 2px; }
+        .icon-filter span:nth-child(2) { width: 70%; }
+        .icon-filter span:nth-child(3) { width: 40%; }
+        .filter-buttons {
+            max-height: 0; overflow: hidden; opacity: 0;
+            transition: all 0.5s ease;
+            display: flex; flex-wrap: wrap; justify-content: center; gap: 10px;
+            padding: 0 20px; margin-bottom: 20px;
+        }
+        .filter-buttons.active {
+            max-height: 200px; opacity: 1; padding: 20px 20px;
+        }
+        .filter-btn {
+            background: #111; border: 1px solid #333; color: #fff;
+            padding: 8px 20px; border-radius: 20px; cursor: pointer;
+            font-size: 12px; text-transform: uppercase; transition: 0.3s;
+        }
+        .filter-btn:hover, .filter-btn.active {
+            background: var(--accent); color: #000; border-color: var(--accent);
+        }
+        .catalog-grid { 
+            display: grid; 
+            grid-template-columns: repeat(4, 1fr); 
+            gap: 25px; max-width: 1200px; 
+            margin: 0 auto; padding: 20px;
+        }
+        @media (max-width: 1100px) { .catalog-grid { grid-template-columns: repeat(3, 1fr); } }
+        @media (max-width: 800px) { .catalog-grid { grid-template-columns: repeat(2, 1fr); } }
+        @media (max-width: 500px) { .catalog-grid { grid-template-columns: 1fr; } }
+        .card { 
+            background: var(--card-bg); border-radius: 12px; 
+            overflow: hidden; border: 1px solid #1a1a1a; transition: 0.4s;
+            display: flex; flex-direction: column;
+        }
+        .card:hover { border-color: var(--accent); transform: translateY(-5px); }
+        .card img { width: 100%; height: 180px; object-fit: cover; }
+        .card-content { padding: 20px; flex-grow: 1; display: flex; flex-direction: column; text-align: center; }
+        .price { color: var(--accent); font-size: 1.4rem; font-weight: 800; margin-bottom: 15px; }
+        .btn-buy {
+            background: var(--accent); color: #000; border: none; padding: 12px;
+            border-radius: 6px; cursor: pointer; font-weight: bold; text-transform: uppercase;
+        }
+        footer { 
+            padding: 80px 20px; background: #000; text-align: center; border-top: 1px solid #111; 
+        }
+        .footer-line { width: 50px; height: 2px; background: #f39c12; margin: 0 auto 30px; }
+        footer h3 { color: #f39c12; font-size: 1.2rem; text-transform: uppercase; }
+        .copyright { color: #333; font-size: 0.75rem; margin-top: 20px; }
+        ul { list-style: none; display: flex; gap: 30px; margin: 0; }
+ul li a {
+    text-decoration: none;
+    color: #aaa;
+    transition: 0.3s;
+    font-size: 18px;
+}
+.logo {
+    position: fixed;
+    top: -1px;       
+    left: 20px; 
+    z-index: 1000;
+  }
+  .logo img {
+    width: 50px;
+    height: auto;
+  }
+  .logo{
+            text-decoration: none;
+            color: inherit;
+        }
+    </style>
+</head>
+<body>
+<nav>
+    <div class="logo">
+        <a class="logo" href="магазин автолзапчасат1.html"><img src="1-Photoroom.png" alt="Логотип" /><span style="color: #f39c12;"></span>АВТОПАРТЬ</span> ПРО</a>
+      </div>
+      <ul>
+          <li><a href="магазин автолзапчасат.html">Главная</a></li>
+          <li><a href="магазин автолзапчасат1.html">Каталог</a></li>
+          <li><a href="магазин автолзапчасат2.html">Отзывы</a></li>
+          <li><a href="магазин автолзапчасат3.html">Адрес</a></li>
+      </ul>
+</nav>
+
+<header>
+    <h1>КАТАЛОГ ЗАПЧАСТЕЙ</h1>
+</header>
+<div class="filter-wrapper">
+    <button class="filter-toggle-btn" onclick="toggleFilter()">
+        <div class="icon-filter"><span></span><span></span><span></span></div>
+        Фильтр категорий
+    </button>
+</div>
+<div class="filter-buttons" id="filterPanel">
+    <button class="filter-btn active" onclick="filterCategory(this, 'all')">Все</button>
+    <button class="filter-btn" onclick="filterCategory(this, 'brakes')">Тормоза</button>
+    <button class="filter-btn" onclick="filterCategory(this, 'engine')">Двигатель</button>
+    <button class="filter-btn" onclick="filterCategory(this, 'suspension')">Подвеска</button>
+    <button class="filter-btn" onclick="filterCategory(this, 'to')">ТО и масла</button>
+    <button class="filter-btn" onclick="filterCategory(this, 'candles')">Свечи</button>
+</div>
+<div class="catalog-grid" id="catalog">
+    <div class="card" data-category="brakes">
+        <img src="img/диски1.jpg" alt="Диски">
+        <div class="card-content">
+            <h3>Тормозные диски передний ВАЗ-15R-13LADA2108 </h3>
+            <div class="price">4 500 ₽</div>
+            <form action="товар1.html"><input type="submit" class="btn-buy" value="Подробнее" /></form>
+        </div>
+    </div>
+    <div class="card" data-category="brakes">
+        <img src="img/диски2.jpg" alt="Диски">
+        <div class="card-content">
+            <h3>Тормозные диски передний ВАЗ 2114.2115</h3>
+            <div class="price">2150₽</div>
+            <form action="товар2.html"><input type="submit" class="btn-buy" value="Подробнее" /></form>
+        </div>
+    </div>
+    <div class="card" data-category="brakes">
+        <img src="img/диски3.jpg" alt="Диски">
+        <div class="card-content">
+            <h3>Тормозные диски ZIMMERMANN.АУДИ А6 11-ПП</h3>
+            <div class="price">2150 ₽</div>
+            <form action="товар3.html"><input type="submit" class="btn-buy" value="Подробнее" /></form>
+        </div>
+    </div>
+    <div class="card" data-category="candles">
+        <img src="img/свечи1.jpg" alt="Свечи">
+        <div class="card-content">
+            <h3>Свеча заж. (x4)=IZFR6K-11 NGK арт. 6994</h3>
+            <div class="price">1450 ₽</div>
+            <form action="товар4.html"><input type="submit" class="btn-buy" value="Подробнее" /></form>
+        </div>
+    </div>
+    <div class="card" data-category="candles">
+        <img src="img/свечи2.jpg" alt="свечи">
+        <div class="card-content">
+            <h3>Свечи MEGAPOWER Automotive 37031105</h3>
+            <div class="price">450₽</div>
+            <form action="товар5.html"><input type="submit" class="btn-buy" value="Подробнее" /></form>
+        </div>
+    </div>
+    <div class="card" data-category="candles">
+        <img src="img/свечи3.jpg" alt="свечи">
+        <div class="card-content">
+            <h3>Свеча зажигания для Ситроен, Пежо MEGAPOWER AUTOMOTIVE</h3>
+            <div class="price">195 ₽</div>
+            <form action="товар6.html"><input type="submit" class="btn-buy" value="Подробнее" /></form>
+        </div>
+    </div>
+    <div class="card" data-category="candles">
+        <img src="img/свечи4.jpg" alt="Свечи">
+        <div class="card-content">
+            <h3>Свеча зажигания ГАЗ дв.402, Citroen, Renault, Skoda QH3O-8 медь</h3>
+            <div class="price">665 ₽</div>
+            <form action="товар7.html"><input type="submit" class="btn-buy" value="Подробнее" /></form>
+        </div>
+    </div>
+    <div class="card" data-category="to">
+        <img src="img/МаслФильтр1.jpg" alt="Фильтр">
+        <div class="card-content">
+            <h3>Фильтр автомобильный масляный BIG FILTER GB-1066 (аналог Filtron OP581)</h3>
+            <div class="price">850 ₽</div>
+            <form action="товар8.html"><input type="submit" class="btn-buy" value="Подробнее" /></form>
+        </div>
+    </div>
+      <div class="card" data-category="to">
+        <img src="img/МаслФильтр2.jpg" alt="Фильтр">
+        <div class="card-content">
+            <h3>Масляный фильтр RAF FILTER ROF002</h3>
+            <div class="price">980 ₽</div>
+            <form action="товар9.html"><input type="submit" class="btn-buy" value="Подробнее" /></form>
+        </div>
+    </div>
+      <div class="card" data-category="to">
+        <img src="img/МаслФильтр3.jpg" alt="Фильтр">
+        <div class="card-content">
+            <h3>Фильтр масляный невский фильтр NF1041 / Mazda 626, Mitsubishi Galant / OP575, SM104 </h3>
+            <div class="price">1250₽</div>
+            <form action="товар10.html"><input type="submit" class="btn-buy" value="Подробнее" /></form>
+        </div>
+    </div>
+    <div class="card" data-category="to">
+        <img src="img/МаслоМ1.jpg" alt="Масло">
+        <div class="card-content">
+            <h3>Масло Eni i-Ride moto 10W-40 (1л.) (4Т) – масло моторное п/с</h3>
+            <div class="price">1003₽</div>
+            <form action="товар11.html"><input type="submit" class="btn-buy" value="Подробнее" /></form>
+        </div>
+    </div>
+    <div class="card" data-category="to">
+        <img src="img/МаслоМ2.jpg" alt="Масло">
+        <div class="card-content">
+            <h3>NGN 5W-30 Масло моторное, Синтетическое, 4 л</h3>
+            <div class="price">5300 ₽</div>
+            <form action="товар12.html"><input type="submit" class="btn-buy" value="Подробнее" /></form>
+        </div>
+    </div>
+    <div class="card" data-category="to">
+        <img src="img/МаслоМ3.png" alt="Масло">
+        <div class="card-content">
+            <h3>Моторное масло SINTEC Extra 2000 20W-50 SJ/CF 4 л</h3>
+            <div class="price">1552 ₽</div>
+            <form action="товар13.html"><input type="submit" class="btn-buy" value="Подробнее" /></form>
+        </div>
+    </div>
+    <div class="card" data-category="brakes">
+        <img src="img/КолодкиТ1.jpg" alt="Колодки тормозные">
+        <div class="card-content">
+            <h3>Колодки тормозные daewoo nexia 95- перед. Trialli PF051202CR</h3>
+            <div class="price">5196 ₽</div>
+            <form action="товар14.html"><input type="submit" class="btn-buy" value="Подробнее" /></form>
+        </div>
+    </div>
+    <div class="card" data-category="brakes">
+        <img src="img/КолодкиТ2.jpg" alt="Колодки тормозные">
+        <div class="card-content">
+            <h3> КОЛОДКИ ТОРМОЗНЫЕ ПЕРЕДНИЕ CHEVROLET CRUZE, CLIO II, (BB0/1/2, CB0/1/2) , ADR, 1.2 (BB0A, CB0A), 60 л.с., 03/99 - ADR ADR290911</h3>
+            <div class="price">1047₽</div>
+            <form action="товар15.html"><input type="submit" class="btn-buy" value="Подробнее" /></form>
+        </div>
+    </div>
+    <div class="card" data-category="brakes">
+        <img src="img/КолодкиТ3.jpg" alt="Колодки тормозные">
+        <div class="card-content">
+            <h3>колодки тормозные передние FERODO Target для ВАЗ/LADA 2108-2115, 2110-2112, Гранта, Калина, Приора</h3>
+            <div class="price">737 ₽</div>
+            <form action="товар16.html"><input type="submit" class="btn-buy" value="Подробнее" /></form>
+        </div>
+    </div>
+    <div class="card" data-category="engine">
+        <img src="img/ременьГРМ1.jpg" alt="Ремень">
+        <div class="card-content">
+            <h3>Комплект Ремень ГРМ 2108-10 1118 8 кл. GATES</h3>
+            <div class="price">1037 ₽</div>
+            <form action="товар17.html"><input type="submit" class="btn-buy" value="Подробнее" /></form>
+        </div>
+    </div>
+     <div class="card" data-category="engine">
+        <img src="img/ременьГРМ2.jpg" alt="Ремень">
+        <div class="card-content">
+            <h3>Ремень ГРМ ВАЗ 2108-15, 1118, 2190 8кл. (111 зуб.) (1755) HOFER арт. HF 103 101</h3>
+            <div class="price">840 ₽</div>
+            <form action="товар18.html"><input type="submit" class="btn-buy" value="Подробнее" /></form>
+        </div>
+    </div>
+     <div class="card" data-category="engine">
+        <img src="img/ременьГРМ3.jpg" alt="Ремень">
+        <div class="card-content">
+            <h3>Ремень ГРМ для автомобилей Лада 2108 TRIALLI GB 8808 GB8808</h3>
+            <div class="price">936 ₽</div>
+            <form action="товар19.html"><input type="submit" class="btn-buy" value="Подробнее" /></form>
+        </div>
+    </div>
+     <div class="card" data-category="engine">
+        <img src="img/ПрокладкаД1.jpg" alt="Прокладка двигателя">
+        <div class="card-content">
+            <h3>
+21230100206486 К-т прокладок ВАЗ двигателя (порш. 82,0) Нива, Шеви (инж.) полн LADA арт. 2123</h3>
+            <div class="price">2300₽</div>
+            <form action="товар20.html"><input type="submit" class="btn-buy" value="Подробнее" /></form>
+        </div>
+    </div>
+     <div class="card" data-category="engine">
+        <img src="img/ПрокладкаД2.jpg" alt="Прокладка двигателя">
+        <div class="card-content">
+            <h3>Комплект прокладок двигателя 21126 1.6/16 кл, 2170, 2171, 2172</h3>
+            <div class="price">3700₽</div>
+            <form action="товар21.html"><input type="submit" class="btn-buy" value="Подробнее" /></form>
+        </div>
+    </div>
+     <div class="card" data-category="engine">
+        <img src="img/ПрокладкаД3.png" alt="Прокладка двигателя">
+        <div class="card-content">
+            <h3>Прокладка головки блока цилиндров (ГБЦ) ЗМЗ-514 (5145.1003020-10) Tanaki (5145.1003020-10TN)</h3>
+            <div class="price">2296 ₽</div>
+            <form action="товар22.html"><input type="submit" class="btn-buy" value="Подробнее" /></form>
+        </div>
+    </div>
+    <div class="card" data-category="suspension">
+        <img src="img/амортизатор1.jpg" alt="Амортизатор">
+        <div class="card-content">
+            <h3>Амортизатор Лада 2121 перед. лев./прав. масл. (AH 01005) trialli AH01005</h3>
+            <div class="price">1700 ₽</div>
+            <form action="товар23.html"><input type="submit" class="btn-buy" value="Подробнее" /></form>
+        </div>
+    </div>
+     <div class="card" data-category="suspension">
+        <img src="img/амортизатор2.jpg" alt="Амортизатор">
+        <div class="card-content">
+            <h3>амортизатор подвески! 393-651 I/O 22x90 16x50\ MAN ПААЗ 53001P</h3>
+            <div class="price">5837 ₽</div>
+            <form action="товар24.html"><input type="submit" class="btn-buy" value="Подробнее" /></form>
+        </div>
+    </div>
+     <div class="card" data-category="suspension">
+        <img src="img/амортизатор3.jpg" alt="Амортизатор">
+        <div class="card-content">
+            <h3>Комплект задних амортизаторов ELKA на CFMOTO X8 EFI/EPS (3.6 кг/мм)</h3>
+            <div class="price">51600 ₽</div>
+            <form action="товар25.html"><input type="submit" class="btn-buy" value="Подробнее" /></form>
+        </div>
+    </div>
+    <div class="card" data-category="suspension">
+        <img src="img/стойки1.jpg" alt="стойки">
+        <div class="card-content">
+            <h3>Стойка передняя - ваз 2108-2115 левая 2108-2905003 Hofer HF516601</h3>
+            <div class="price">3300 ₽</div>
+            <form action="товар26.html"><input type="submit" class="btn-buy" value="Подробнее" /></form>
+        </div>
+    </div>
+    <div class="card" data-category="suspension">
+        <img src="img/стойки2.jpg" alt="стойки">
+        <div class="card-content">
+            <h3>Амортизатор передний левый/правый газовый TRIALLI AG01063 для LADA LARGUS</h3>
+            <div class="price">3203 ₽</div>
+            <form action="товар27.html"><input type="submit" class="btn-buy" value="Подробнее" /></form>
+        </div>
+    </div>
+    <div class="card" data-category="suspension">
+        <img src="img/стойки3.jpg" alt="стойки">
+        <div class="card-content">
+            <h3>MOBILAND Амортизатор подвески, арт. 134122150</h3>
+            <div class="price">9029₽</div>
+            <form action="товар28.html"><input type="submit" class="btn-buy" value="Подробнее" /></form>
+        </div>
+    </div>
+</div>
+<footer id="contact">
+    <div class="footer-line"></div>
+    <h3>Разработано: Махмадджонов Фаридун 2ИС-24</h3>
+    <p style="color: #444;">2026 | СЕРВИС ПРЕМИАЛЬНЫХ АВТОЗАПЧАСТЕЙ</p>
+    <div class="copyright">Все права защищены © АВТОПАРТЬ ПРО</div>
+</footer>
+<script>
+    function toggleFilter() {
+        const panel = document.getElementById('filterPanel');
+        panel.classList.toggle('active');
+    }
+
+    function filterCategory(btn, category) {
+        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+
+        const cards = document.querySelectorAll('.card');
+        cards.forEach(card => {
+            const cardCategory = card.getAttribute('data-category');
+            if (category === 'all' || cardCategory === category) {
+                card.style.display = "flex";
+            } else {
+                card.style.display = "none";
+            }
+        });
+ 
+    }
+</script>
+
+</body>
+</html>
